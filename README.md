@@ -123,4 +123,4 @@ Na elke werkronde noteren we wijzigingen, controles en de volgende stap. Bij her
 
 De demo toont echte AWS-gegevens, automatische discovery en herkenbare veroudering. Een tweede student kan opnieuw uitrollen en een back-up herstellen. Alle drie kunnen de oplossing, hun bijdrage en de reviews uitleggen.
 
-Dit voorstel is het plan voor de eerste opdracht. Teamtoegang en Canvas-inlevering worden afzonderlijk afgerond.
+Dit voorstel is het plan voor de eerste opdracht. De uitnodigingen voor Bernard Tesink en Mahmut Gunal zijn verstuurd; acceptatie en bewerktoegang worden daarna gecontroleerd. De Canvas-inlevering wordt afzonderlijk bevestigd.
