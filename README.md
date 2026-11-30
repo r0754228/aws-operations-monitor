@@ -1,67 +1,88 @@
 # AWS Operations Monitor
 
-**[Plan van aanpak](docs/plan-van-aanpak.md) · [Stappenplan](docs/stappenplan.md) · [Takenbord](https://github.com/users/r0754228/projects/1) · [Samenwerking](docs/werkwijze.md)**
+Een DevOps-groepsproject van drie studenten: een kleine AWS-omgeving automatisch in kaart brengen en de werking ervan tonen in één Grafana-dashboard.
 
-Een zelfstandig DevOps-groepsproject voor drie studenten: een kleine AWS-testomgeving automatisch ontdekken, de relaties en geselecteerde meetgegevens bewaren en deze zichtbaar maken in Grafana.
+**Status: projectplan.** De toepassing moet nog worden gebouwd. Hieronder beschrijven we wat we willen opleveren en hoe we dat samen aanpakken.
 
-Een technisch beheerder moet in één overzicht kunnen zien welke EC2-instance bij welk subnet, welke securitygroep en welke EBS-systeemschijf hoort, wat CPU/netwerkmetingen tonen en wanneer die gegevens voor het laatst succesvol zijn verzameld. Daarmee maken we automatisch verzamelen, datakwaliteit en herhaalbare uitrol concreet.
+## Ons doel
 
-We bouwen een lokale Python/boto3-collector, ClickHouse en Grafana als drie Compose-services. Terraform is de voorgestelde primaire route voor de AWS-testinfrastructuur; Ansible configureert de lokale Linux-projecthost. De toepassing houdt herkenbare voorbeelddata en echte AWS-data uit elkaar. Een eigen kleine lees-API en S3-inventaris zijn uitbreidingen na een werkende eerste keten.
+Een beheerder moet snel zien welke servers er zijn, hoe ze verbonden zijn en hoe ze presteren. We automatiseren dit met de DevOps-onderdelen uit het vak. Een andere student moet de oplossing opnieuw kunnen opbouwen en uitleggen.
 
-**Planfase — 30 november 2026.** Deze repository bevat het uitgewerkte projectvoorstel. De toepassing is nog niet gebouwd; AWS-Terraform, externe SDK-toegang en gegevensherstel zijn nog niet getest. Een afzonderlijke CloudFormation-netwerkproef is wél geslaagd, ook na een echte nieuwe labsessie in een ander Academy-account. Dat bewijs betreft een VPC, subnet en securitygroep. Zie de [actuele stand](docs/actuele-stand.md) voor wat is aangetoond en wat nog openstaat.
+## Wat gaan we bouwen?
 
-![Voorgestelde gegevensroute van tijdelijke AWS-bron naar lokale Python-collector, ClickHouse en Grafana](docs/afbeeldingen/architectuur.svg)
+We beginnen met één Linux-testserver in de AWS-sandbox. Een Python-programma haalt de inventaris en CloudWatch-metingen op. ClickHouse bewaart de gegevens; Grafana toont het overzicht.
 
-## Begin hier
+![Voorgestelde architectuur: AWS als tijdelijke bron, met Python, ClickHouse en Grafana op een lokale projecthost](afbeeldingen/architectuur.svg)
 
-- [Plan van aanpak](docs/plan-van-aanpak.md): doel, scope, taakverdeling, mijlpalen en oplevering.
-- [Stappenplan](docs/stappenplan.md): zes stappen, telkens met doel, resultaat en eerstvolgende taak.
-- [Repositorystructuur](docs/repositorystructuur.md): waar de documentatie staat en waar de latere code komt.
-- [Werkwijze](docs/werkwijze.md): GitHub, OneDrive, reviews en het gebruik van AI-hulp.
-- [Architectuur](docs/architectuur.md): componenten, gegevensafspraken en controleproeven.
-- [Technische keuzes](docs/technische-keuzes.md): afweging van de gekozen tools en uitgestelde uitbreidingen.
-- [Acceptatiecriteria](docs/acceptatiecriteria.md): wat we concreet aantonen en welk bewijs daarbij hoort.
-- [Actuele stand](docs/actuele-stand.md): alleen de aantoonbare geïntegreerde toestand.
-- [Besluiten](docs/besluiten.md): voorgestelde en later bevestigde keuzes.
-- [Bronnen](docs/bronnen.md): opdrachtbronnen en technische documentatie.
-- [Overdrachten](docs/overdrachten/README.md): korte taakoverdrachten voor mensen en hun hulpmiddelen.
+Het dashboard toont:
 
-## Kern en grenzen
+- De EC2-server met bijbehorend netwerk, subnet, beveiligingsgroep en EBS-systeemschijf.
+- CPU- en netwerkmetingen, serverstatus en beschikbare statuschecks.
+- Wanneer de gegevens voor het laatst succesvol zijn opgehaald en wanneer ze verouderd zijn.
 
-| Eerste volledige versie | Na een werkende kern |
+Nieuwe testservers moeten automatisch verschijnen binnen het afgesproken aantal verzamelrondes. De toepassing en meetgeschiedenis blijven lokaal bewaard wanneer de sandbox eindigt.
+
+## Welke onderdelen gebruiken we?
+
+| Onderdeel | Rol in ons project |
 | --- | --- |
-| Eén toegestane AWS-sandbox/regio; EC2, VPC, subnet, netwerkinterface, securitygroep en EBS-systeemschijf | Een kleine S3-testbucket als extra inventarisbron |
-| Standaard CloudWatch CPU-, netwerk- en statuscheckmetingen | Eigen lokale read-only REST-API voor opgeslagen inventaris en verzamelstatus |
-| Python, lokale ClickHouse-opslag en Grafana; reproduceerbare uitrol en gegevensbackup | Meer resourcetypen of een visuele topologie na een gerichte proef |
-| Git-branches, PR's, review door een andere student en later één offline CI-pipeline | Kafka of bredere cloudintegratie alleen bij een aantoonbare behoefte |
+| **AWS EC2, VPC en EBS** | De testserver, netwerkonderdelen en systeemschijf die we inventariseren. |
+| **AWS CloudWatch** | Bron van CPU-, netwerk- en statuscheckmetingen. |
+| **Python met boto3** | AWS-API’s uitlezen, gegevens verwerken en naar de database schrijven. |
+| **ClickHouse** | Inventaris, relaties en historische metingen samen bevraagbaar bewaren. |
+| **Grafana** | Tabellen, grafieken en actualiteit van de gegevens tonen. |
+| **Terraform** | De AWS-testomgeving als code beschrijven, opbouwen en opruimen. |
+| **Ansible** | De lokale Linux-projecthost en softwareconfiguratie voorbereiden. |
+| **Docker Compose** | Python, ClickHouse en Grafana als drie samenwerkende services starten. |
+| **Git en GitHub Actions** | Versiebeheer, taken, reviews en later automatische code- en configuratiecontroles. |
 
-De AWS-monitoringstage is de inhoudelijke inspiratie. SIOP/DX NetOps-integratie is afzonderlijk later stagewerk en geen afhankelijkheid van de schooloplevering. De tijdelijke sandbox bewaart niet als enige plek de toepassing of haar meetgeschiedenis.
+Terraform moet nog in deze sandbox worden getest. CloudFormation is het geteste netwerkalternatief; beide tools beheren niet dezelfde resources tegelijk.
 
-## Team
+## Hoe werken Python en de API’s?
 
-| Student | Voorgestelde startverantwoordelijkheid | Eerste reviewer |
+Python controleert account en regio, leest AWS-resources en metingen en schrijft ze in een vast formaat naar ClickHouse. Grafana leest die gegevens. Bron, tijdstempels, fouten en ontbrekende metingen blijven herkenbaar.
+
+## Ons stappenplan
+
+![Zes voorgenomen projectstappen met per stap een doel en beoogd resultaat](afbeeldingen/projectfasen.svg)
+
+| Stap | Wat doen we? | Wat tonen we aan? |
 | --- | --- | --- |
-| Projecteigenaar (r0754228) | AWS/Terraform, lokale host, Ansible en integratiecoördinatie | Bernard |
-| Mahmut Gunal | Python-collector, normalisatie en gegevenscontract | r0754228 |
+| **1. Afspraken maken** | Scope, teamtoegang, kleine taken en reviewers vastleggen. | Iedereen weet wat we bouwen en hoe we samenwerken. |
+| **2. AWS-toegang toetsen** | Met tijdelijke labgegevens één resource en een CloudWatch-meting via Python opvragen. | Echte gegevens kunnen de lokale toepassing bereiken. |
+| **3. Eerste keten bouwen** | Samen Python → ClickHouse → Grafana werkend maken, eerst met herkenbare voorbeelddata en daarna met AWS. | Eén server en één echte grafiek van bron tot dashboard. |
+| **4. Uitrol automatiseren** | Terraform, Ansible en Compose toepassen en door een tweede student laten uitvoeren. | De omgeving is herhaalbaar op te bouwen. |
+| **5. Kwaliteit en herstel testen** | Foutgedrag, automatische controles en een databaseback-up met herstelproef uitwerken. | Fouten zijn zichtbaar en opgeslagen gegevens zijn terug te zetten. |
+| **6. Demo voorbereiden** | Nieuwe resource laten ontdekken, documentatie bijwerken en samen presenteren. | Een werkende demonstratie die alle drie kunnen uitleggen. |
+
+Een eigen kleine lees-API en S3-inventaris zijn mogelijke uitbreidingen na een werkende kern.
+
+## Hoe werken we met drie studenten?
+
+We werken als drie gelijkwaardige teamleden en nemen samen beslissingen. De eerste keten bouwen we samen; daarna verdelen we kleine taken met telkens een andere student als reviewer.
+
+| Student | Voorgesteld startonderdeel | Eerste reviewer |
+| --- | --- | --- |
+| r0754228 | AWS, Terraform, lokale host en Ansible | Bernard |
+| Mahmut Gunal | Python, API-uitlezing en gegevensverwerking | r0754228 |
 | Bernard Tesink | ClickHouse, Grafana en integratieproeven | Mahmut |
 
-Deze verdeling is een bespreekbaar startvoorstel, geen inschatting van ieders vaardigheden. Iedereen maakt documentatie bij het eigen werk, kan bijdragen aan elk onderdeel en oefent het opnieuw uitrollen. Reviewers en coördinatie rouleren.
+Taken en reviews rouleren. Bij moeilijke integratie doen we pair programming: één voert uit, de ander denkt en controleert mee; daarna wisselen we.
 
-## Werkplekken
+![Samenwerking via kleine taken, branches, pull requests, review en gezamenlijke integratie](afbeeldingen/samenwerking.svg)
 
-Repository: [r0754228/aws-operations-monitor](https://github.com/r0754228/aws-operations-monitor). De repository is openbaar zodat de docent het plan via de Canvas-link zonder GitHub-aanmelding kan lezen. Openbaar lezen geeft geen schrijfrechten: alleen uitgenodigde groepsleden krijgen bewerktoegang. Publicatie van de planinhoud, geaccepteerde uitnodigingen en gecontroleerde bewerktoegang worden afzonderlijk bijgehouden in de actuele stand.
+**GitHub:** plan, code, taken en reviews. Wijzigingen gaan via een branch en pull request met controle door een andere student. **OneDrive — DevOps Groep D 2.12:** bronnen, overleg, bewijs, verslag en presentatie. Git-clones staan buiten OneDrive.
 
-Gedeelde documentmap: **OneDrive – Thomas More / DevOps Groep D 2.12**.
+Na elke werkronde noteren we wijzigingen, controles en de volgende stap. Bij hervatten lezen groepsleden en hun AI-hulpmiddelen die overdracht. Gebruikte AI-hulp en menselijke controle worden vermeld.
 
-GitHub bewaart code, technische documentatie, besluiten, issues en reviews. OneDrive bewaart bronnen, overlegbijlagen, bewijs, het gezamenlijke Word-verslag, de presentatie en inleverversies. Een bestand krijgt één bewerkbare hoofdlocatie.
+## Werken met de tijdelijke sandbox
 
-Een clone staat bij iedere student in een eigen ontwikkelmap buiten OneDrive. Iedere inhoudelijke wijziging gaat via een taakbranch en een PR; een andere student controleert het resultaat. De werkwijze beschrijft ook hoe iedere AI-assistent de actuele projectinformatie leest en een controleerbare taakoverdracht maakt.
+De onderzochte sandbox toonde twee uur per sessie. Bouwplan, softwareconfiguratie en databaseback-up bewaren we buiten AWS. Bij hervatten vernieuwen we de aanmelding en ontdekken we de actuele resources opnieuw.
 
-De [tien starttaken](https://github.com/r0754228/aws-operations-monitor/issues) staan op het openbare [projectbord](https://github.com/users/r0754228/projects/1). Uitvoerders, reviewers en streefdata worden samen bevestigd; een open taak is nog geen uitgevoerd resultaat.
+Alleen netwerkherbouw met CloudFormation is al aangetoond na een echte sessiewissel. AWS-uitlezing, Terraform, de toepassing en databaseherstel testen we nog. Aanmeldgegevens blijven buiten Git.
 
-## Eerste opdracht
+## Wanneer is het project geslaagd?
 
-De screenshot van “Dropfolder plan GD2.1” noemt **30 november 2026 om 23:59** als inlevermoment. Het plan moet in GitHub staan. De screenshot vraagt groepsinschrijving, een repository met toegang voor alle groepsleden en een plan voor wat we bouwen en hoe we samenwerken.
+De demo toont echte AWS-gegevens, automatische discovery en herkenbare veroudering. Een tweede student kan opnieuw uitrollen en een back-up herstellen. Alle drie kunnen de oplossing, hun bijdrage en de reviews uitleggen.
 
-De projecteigenaar heeft de Canvas-groepskeuze bevestigd. Het volledige plan wordt voor deze opdracht in GitHub geplaatst; uitnodigingen, bewerktoegang en de feitelijke inlevering worden pas als voltooid gemeld nadat ze zijn gecontroleerd. De bestaande OneDrive-mapnaam D 2.12 blijft behouden; uit de benaming van de Canvas-opdracht volgt geen automatische hernoeming.
-
+Dit voorstel is het plan voor de eerste opdracht. Teamtoegang en Canvas-inlevering worden afzonderlijk afgerond.
