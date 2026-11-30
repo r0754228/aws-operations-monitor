@@ -23,11 +23,19 @@ flowchart LR
   W --> P
 ```
 
-Het dashboard toont:
-
-- De EC2-server met bijbehorend netwerk, subnet, beveiligingsgroep en EBS-systeemschijf.
-- CPU- en netwerkmetingen, serverstatus en beschikbare statuschecks.
-- Wanneer de gegevens voor het laatst succesvol zijn opgehaald en wanneer ze verouderd zijn.
+<table>
+<tr>
+<td width="140" align="center"><img src="https://raw.githubusercontent.com/r0754228/aws-operations-monitor/5b1f997e60fce115d1d2e1eb0c6ca2fd8c3ffa38/team/bernard-presenteren.png" width="120" alt="Bernard Tesink presenteert het dashboard" /></td>
+<td>
+<strong>Het dashboard toont:</strong>
+<ul>
+<li>De EC2-server met bijbehorend netwerk, subnet, beveiligingsgroep en EBS-systeemschijf.</li>
+<li>CPU- en netwerkmetingen, serverstatus en beschikbare statuschecks.</li>
+<li>Wanneer de gegevens voor het laatst succesvol zijn opgehaald en wanneer ze verouderd zijn.</li>
+</ul>
+</td>
+</tr>
+</table>
 
 Nieuwe testservers moeten automatisch verschijnen binnen het afgesproken aantal verzamelrondes. De toepassing en meetgeschiedenis blijven lokaal bewaard wanneer de sandbox eindigt.
 
@@ -49,7 +57,12 @@ Terraform moet nog in deze sandbox worden getest. CloudFormation is het geteste 
 
 ## Hoe werken Python en de API’s?
 
-Python controleert account en regio, leest AWS-resources en metingen en schrijft ze in een vast formaat naar ClickHouse. Grafana leest die gegevens. Bron, tijdstempels, fouten en ontbrekende metingen blijven herkenbaar.
+<table>
+<tr>
+<td width="140" align="center"><img src="https://raw.githubusercontent.com/r0754228/aws-operations-monitor/5b1f997e60fce115d1d2e1eb0c6ca2fd8c3ffa38/team/mahmut-programmeren.png" width="120" alt="Mahmut Gunal werkt met Python en de API’s" /></td>
+<td>Python controleert account en regio, leest AWS-resources en metingen en schrijft ze in een vast formaat naar ClickHouse. Grafana leest die gegevens. Bron, tijdstempels, fouten en ontbrekende metingen blijven herkenbaar.</td>
+</tr>
+</table>
 
 ## Ons stappenplan
 
@@ -74,11 +87,11 @@ Een eigen kleine lees-API en S3-inventaris zijn mogelijke uitbreidingen na een w
 
 We werken als drie gelijkwaardige teamleden en nemen samen beslissingen. De eerste keten bouwen we samen; daarna verdelen we kleine taken met telkens een andere student als reviewer.
 
-| Student | Voorgesteld startonderdeel | Eerste reviewer |
-| --- | --- | --- |
-| Mo Khosravi | AWS, Terraform, lokale host en Ansible | Bernard Tesink |
-| Mahmut Gunal | Python, API-uitlezing en gegevensverwerking | Mo Khosravi |
-| Bernard Tesink | ClickHouse, Grafana en integratieproeven | Mahmut Gunal |
+| Mo Khosravi | Mahmut Gunal | Bernard Tesink |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/r0754228/aws-operations-monitor/5b1f997e60fce115d1d2e1eb0c6ca2fd8c3ffa38/team/mo-basis.png" width="96" alt="Teamfiguur van Mo Khosravi" /> | <img src="https://raw.githubusercontent.com/r0754228/aws-operations-monitor/5b1f997e60fce115d1d2e1eb0c6ca2fd8c3ffa38/team/mahmut-basis.png" width="96" alt="Teamfiguur van Mahmut Gunal" /> | <img src="https://raw.githubusercontent.com/r0754228/aws-operations-monitor/5b1f997e60fce115d1d2e1eb0c6ca2fd8c3ffa38/team/bernard-basis.png" width="96" alt="Teamfiguur van Bernard Tesink" /> |
+| **Startvoorstel:** AWS, Terraform, lokale host en Ansible | **Startvoorstel:** Python, API-uitlezing en gegevensverwerking | **Startvoorstel:** ClickHouse, Grafana en integratieproeven |
+| **Eerste reviewer:** Bernard Tesink | **Eerste reviewer:** Mo Khosravi | **Eerste reviewer:** Mahmut Gunal |
 
 Taken en reviews rouleren. Bij moeilijke integratie doen we pair programming: één voert uit, de ander denkt en controleert mee; daarna wisselen we.
 
@@ -92,13 +105,19 @@ flowchart LR
 
 **GitHub:** plan, code, taken en reviews. Wijzigingen gaan via een branch en pull request met controle door een andere student. **OneDrive — DevOps Groep D 2.12:** bronnen, overleg, bewijs, verslag en presentatie. Git-clones staan buiten OneDrive.
 
-Na elke werkronde noteren we wijzigingen, controles en de volgende stap. Bij hervatten lezen groepsleden en hun AI-hulpmiddelen die overdracht. Gebruikte AI-hulp en menselijke controle worden vermeld.
+Na elke werkronde noteren we wijzigingen, controles en de volgende stap. Bij hervatten lezen groepsleden en hun AI-hulpmiddelen die overdracht. Gebruikte AI-hulp en menselijke controle worden vermeld. De teamfiguren zijn met AI uitgewerkt met de oorspronkelijke ontwerpen als vaste referentie.
 
 ## Werken met de tijdelijke sandbox
 
-De onderzochte sandbox toonde twee uur per sessie. Bouwplan, softwareconfiguratie en databaseback-up bewaren we buiten AWS. Bij hervatten vernieuwen we de aanmelding en ontdekken we de actuele resources opnieuw.
-
-Alleen netwerkherbouw met CloudFormation is al aangetoond na een echte sessiewissel. AWS-uitlezing, Terraform, de toepassing en databaseherstel testen we nog. Aanmeldgegevens blijven buiten Git.
+<table>
+<tr>
+<td width="140" align="center"><img src="https://raw.githubusercontent.com/r0754228/aws-operations-monitor/5b1f997e60fce115d1d2e1eb0c6ca2fd8c3ffa38/team/mo-uitleggen.png" width="120" alt="Mo Khosravi legt het opnieuw opbouwen van de omgeving uit" /></td>
+<td>
+<p>De onderzochte sandbox toonde twee uur per sessie. Bouwplan, softwareconfiguratie en databaseback-up bewaren we buiten AWS. Bij hervatten vernieuwen we de aanmelding en ontdekken we de actuele resources opnieuw.</p>
+<p>Alleen netwerkherbouw met CloudFormation is al aangetoond na een echte sessiewissel. AWS-uitlezing, Terraform, de toepassing en databaseherstel testen we nog. Aanmeldgegevens blijven buiten Git.</p>
+</td>
+</tr>
+</table>
 
 ## Wanneer is het project geslaagd?
 
