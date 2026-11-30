@@ -76,8 +76,8 @@ We werken als drie gelijkwaardige teamleden en nemen samen beslissingen. De eers
 
 | Student | Voorgesteld startonderdeel | Eerste reviewer |
 | --- | --- | --- |
-| r0754228 | AWS, Terraform, lokale host en Ansible | Bernard |
-| Mahmut Gunal | Python, API-uitlezing en gegevensverwerking | r0754228 |
+| Mo Khosravi | AWS, Terraform, lokale host en Ansible | Bernard |
+| Mahmut Gunal | Python, API-uitlezing en gegevensverwerking | Mo Khosravi |
 | Bernard Tesink | ClickHouse, Grafana en integratieproeven | Mahmut |
 
 Taken en reviews rouleren. Bij moeilijke integratie doen we pair programming: één voert uit, de ander denkt en controleert mee; daarna wisselen we.
