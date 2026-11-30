@@ -1,5 +1,14 @@
 # AWS Operations Monitor
 
+<p>
+<strong>Team:</strong>
+<a href="https://github.com/r0754228"><img src="https://avatars.githubusercontent.com/u/338154629?v=4&amp;size=64" width="24" height="24" alt="" /> Mo Khosravi</a>
+&nbsp;·&nbsp;
+<a href="https://github.com/maho50"><img src="https://avatars.githubusercontent.com/u/363186438?s=64&amp;v=4" width="24" height="24" alt="" /> Mahmut Gunal</a>
+&nbsp;·&nbsp;
+<a href="https://github.com/r1089002"><img src="https://avatars.githubusercontent.com/u/232545406?s=64&amp;v=4" width="24" height="24" alt="" /> Bernard Tesink</a>
+</p>
+
 Een DevOps-groepsproject van drie studenten: een kleine AWS-omgeving automatisch in kaart brengen en de werking ervan tonen in één Grafana-dashboard.
 
 **Status: projectplan.** De toepassing moet nog worden gebouwd. Hieronder beschrijven we wat we willen opleveren en hoe we dat samen aanpakken.
@@ -123,4 +132,4 @@ Na elke werkronde noteren we wijzigingen, controles en de volgende stap. Bij her
 
 De demo toont echte AWS-gegevens, automatische discovery en herkenbare veroudering. Een tweede student kan opnieuw uitrollen en een back-up herstellen. Alle drie kunnen de oplossing, hun bijdrage en de reviews uitleggen.
 
-Dit voorstel is het plan voor de eerste opdracht. De uitnodigingen voor Bernard Tesink en Mahmut Gunal zijn verstuurd; acceptatie en bewerktoegang worden daarna gecontroleerd. De Canvas-inlevering wordt afzonderlijk bevestigd.
+Dit voorstel is het plan voor de eerste opdracht. Mahmut Gunal heeft zijn uitnodiging geaccepteerd en zijn schrijfrechten zijn bevestigd. Bernard Tesink is uitgenodigd; zijn acceptatie staat nog open. De Canvas-inlevering wordt afzonderlijk bevestigd.
