@@ -7,8 +7,10 @@ Datum: 30 november 2026. Planfase voor GD2.1. De monitoringsapplicatie is nog ni
 - Het team bestaat uit de projecteigenaar (GitHub r0754228), Mahmut Gunal en Bernard Tesink. De taakverdeling in het plan is een startvoorstel.
 - Het onderwerp is een zelfstandige AWS-monitoring-POC, geïnspireerd op een stageopdracht. SIOP/DX NetOps is geen schoolafhankelijkheid.
 - De projecteigenaar heeft de Canvas-groepskeuze bevestigd. De eerste planopdracht noemt 30 november 2026, 23:59 als deadline.
-- De repository is aangemaakt als [r0754228/aws-operations-monitor](https://github.com/r0754228/aws-operations-monitor). Het volledige plan wordt nu voor inhoudspublicatie gecontroleerd; een publicatiecommit en de online inhoudscontrole worden na succes vastgelegd.
-- De repository is bedoeld om openbaar leesbaar te zijn voor de docent. Alleen uitgenodigde groepsleden krijgen schrijfrechten. Uitnodigingen, acceptatie en bewerktoegang zijn nog niet als voltooid bevestigd.
+- De repository [r0754228/aws-operations-monitor](https://github.com/r0754228/aws-operations-monitor) is openbaar aangemaakt. Het volledige plan, stappenplan, drie eigen schema's, de technische documentatie en samenwerkingstemplates zijn [gepubliceerd op main](https://github.com/r0754228/aws-operations-monitor/commit/d12049c1cf799d45db375ec124a492d252d98814).
+- De startpagina en het plan zijn zonder GitHub-aanmelding geopend en gecontroleerd. De interne documentlinks bestaan en alle drie de schema's laden in de gepubliceerde pagina's.
+- Er zijn [tien open starttaken](https://github.com/r0754228/aws-operations-monitor/issues), allemaal gekoppeld aan het openbare [projectbord](https://github.com/users/r0754228/projects/1). Er zijn nog geen uitvoerders of streefdata namens het team vastgelegd.
+- De docent kan de inhoud openbaar lezen. Alleen uitgenodigde groepsleden krijgen schrijfrechten. Uitnodigingen, acceptatie en bewerktoegang zijn nog niet als voltooid bevestigd.
 - OneDrive blijft de gedeelde plaats voor toegestane bronbestanden, overlegbijlagen, afgeschermd bewijs, verslag en presentatie. De inrichting en rechten worden afzonderlijk gecontroleerd.
 
 ## Uitgewerkt plan
@@ -31,7 +33,7 @@ Dit bewijst herbouw van dit afgebakende netwerk over een echte sessiewissel. Het
 
 ## Nog te controleren of uit te voeren
 
-- Gepubliceerde planinhoud en definitieve publicatiecommit; feitelijke Canvas-inlevering.
+- Feitelijke Canvas-inlevering van de openbare repositorylink.
 - Uitnodigingen en bewerktoegang van ieder groepslid; OneDrive-rechten.
 - EC2, CloudWatch en actuele tijdelijke aanmelding vanaf de lokale collector.
 - Beperkte Terraform-proef met AWS-provider en labrechten.
@@ -40,7 +42,7 @@ Dit bewijst herbouw van dit afgebakende netwerk over een echte sessiewissel. Het
 
 ## Eerstvolgende stappen
 
-Publiceer en controleer het volledige plan in GitHub; gebruik de juiste link voor de Canvas-opdracht. Leg de feitelijke inlevering apart vast. Regel daarna teamtoegang en bevestig de startverdeling samen.
+Gebruik de openbare repositorylink voor de Canvas-opdracht en leg de feitelijke inlevering apart vast. Regel de uitgestelde teamtoegang en bevestig de startverdeling samen.
 
 De eerste implementatiestap is M1: één complete lokale keten met gemarkeerde voorbeelddata. Daarna volgen echte AWS-toegang, de Terraform-projectroute en gegevensherstel. CloudFormation blijft het geteste alternatief; beide tools beheren niet dezelfde resources tegelijk.
 

@@ -7,7 +7,7 @@ Een gebruikerskeuze, een technisch voorstel en een getest resultaat zijn verschi
 | 30-11-2026 | Stageopdracht over AWS-monitoring als onderwerp gebruiken | De student wil het schoolproject zo dicht mogelijk op de stage laten aansluiten | Door student gekozen |
 | 30-11-2026 | AWS beschikbaar, SIOP/DX NetOps nog niet | Bepaalt wat echt kan worden geïntegreerd | Door student bevestigd |
 | 30-11-2026 | GitHub-eigenaar r0754228 | Nieuwe gekoppelde login bevestigd | Account bevestigd; publicatieresultaat wordt afzonderlijk vastgelegd |
-| 30-11-2026 | Repository en volledig plan voor GD2.1 publiceren | Het volledige plan wordt het startpunt voor de eerste opdracht | Publicatie wordt voorbereid; uitnodigingen en teamtoegang volgen afzonderlijk |
+| 30-11-2026 | Repository en volledig plan voor GD2.1 publiceren | Het volledige plan wordt het startpunt voor de eerste opdracht | Plan, drie schema's en tien starttaken gepubliceerd; openbare leesbaarheid gecontroleerd; uitnodigingen en teamtoegang volgen afzonderlijk |
 | 30-11-2026 | Eén openbare repository aws-operations-monitor | Docent kan het volledige plan zonder aanmelding via de Canvas-link lezen | Keuze van de projecteigenaar; alleen uitgenodigde groepsleden krijgen schrijfrechten |
 | 30-11-2026 | GitHub voor code/plan/status; OneDrive voor bronnen, bewijs en Office | Eén bewerkbare hoofdlocatie per soort informatie | Voorgesteld |
 | 30-11-2026 | Python, ClickHouse en Grafana als drie lokale services | Zelfstandige schooldemo en meetgeschiedenis buiten de tijdelijke sandbox | Voorgesteld; toepassing nog niet gebouwd |
