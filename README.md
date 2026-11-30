@@ -12,7 +12,16 @@ Een beheerder moet snel zien welke servers er zijn, hoe ze verbonden zijn en hoe
 
 We beginnen met één Linux-testserver in de AWS-sandbox. Een Python-programma haalt de inventaris en CloudWatch-metingen op. ClickHouse bewaart de gegevens; Grafana toont het overzicht.
 
-![Voorgestelde architectuur: AWS als tijdelijke bron, met Python, ClickHouse en Grafana op een lokale projecthost](afbeeldingen/architectuur.svg)
+```mermaid
+flowchart LR
+  A["AWS-sandbox: EC2, netwerk en EBS"]
+  W["CloudWatch: metingen en statuschecks"]
+  subgraph L["Lokale projecthost met Docker Compose"]
+    P["Python / boto3"] --> C["ClickHouse"] --> G["Grafana"]
+  end
+  A --> P
+  W --> P
+```
 
 Het dashboard toont:
 
@@ -44,7 +53,11 @@ Python controleert account en regio, leest AWS-resources en metingen en schrijft
 
 ## Ons stappenplan
 
-![Zes voorgenomen projectstappen met per stap een doel en beoogd resultaat](afbeeldingen/projectfasen.svg)
+```mermaid
+flowchart LR
+  A["1. Afspraken"] --> B["2. AWS-toegang"] --> C["3. Eerste keten"]
+  C --> D["4. Uitrol"] --> E["5. Kwaliteit en herstel"] --> F["6. Demo"]
+```
 
 | Stap | Wat doen we? | Wat tonen we aan? |
 | --- | --- | --- |
@@ -69,7 +82,13 @@ We werken als drie gelijkwaardige teamleden en nemen samen beslissingen. De eers
 
 Taken en reviews rouleren. Bij moeilijke integratie doen we pair programming: één voert uit, de ander denkt en controleert mee; daarna wisselen we.
 
-![Samenwerking via kleine taken, branches, pull requests, review en gezamenlijke integratie](afbeeldingen/samenwerking.svg)
+```mermaid
+flowchart LR
+  T["Kleine taak"] --> B["Eigen branch"] --> P["Pull request"]
+  P --> R["Review door ander teamlid"] --> M["Samenvoegen"]
+  R -. feedback .-> B
+  M --> O["Overdracht en volgende stap"] --> T
+```
 
 **GitHub:** plan, code, taken en reviews. Wijzigingen gaan via een branch en pull request met controle door een andere student. **OneDrive — DevOps Groep D 2.12:** bronnen, overleg, bewijs, verslag en presentatie. Git-clones staan buiten OneDrive.
 
