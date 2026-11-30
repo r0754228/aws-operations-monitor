@@ -1,0 +1,45 @@
+# Lokale aanmelding en geheimen
+.env
+.env.*
+!.env.example
+.aws/
+credentials
+credentials.*
+*.pem
+*.ppk
+*.key
+
+# Terraform: toestand hoort bij de afgeschermde labcontext
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Python en lokale ontwikkelomgeving
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+
+# Lokale data, back-ups en uitvoer
+data/
+backups/
+logs/
+*.log
+*.sql.gz
+*.dump
+*.bak
+
+# Besturingssysteem
+.DS_Store
+Thumbs.db
+desktop.ini

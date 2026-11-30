@@ -1,0 +1,36 @@
+name: Taak
+description: Beschrijf één uitvoerbare taak met resultaat en review.
+title: "Korte taakomschrijving"
+body:
+  - type: textarea
+    id: doel
+    attributes:
+      label: Doel en verwacht resultaat
+      description: Wat verandert er en waarom helpt dat het project?
+    validations:
+      required: true
+  - type: input
+    id: samenwerking
+    attributes:
+      label: Uitvoerder en reviewer
+      description: De reviewer is een andere student.
+    validations:
+      required: true
+  - type: textarea
+    id: klaar
+    attributes:
+      label: Wanneer is de taak klaar?
+      description: Gebruik controleerbare acceptatiepunten.
+    validations:
+      required: true
+  - type: textarea
+    id: afhankelijkheden
+    attributes:
+      label: Afhankelijkheden en bronnen
+      description: Link relevante issues, afspraken of OneDrive-bronnen.
+  - type: textarea
+    id: bewijs
+    attributes:
+      label: Controle en bewijs
+      description: Beschrijf de geplande proef. Voeg echte resultaten later toe.
+
