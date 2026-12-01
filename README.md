@@ -112,7 +112,7 @@ flowchart LR
   M --> O["Overdracht en volgende stap"] --> T
 ```
 
-**GitHub:** plan, code, taken en reviews. Wijzigingen gaan via een branch en pull request met controle door een andere student. **OneDrive — DevOps Groep D 2.12:** bronnen, overleg, bewijs, verslag en presentatie. Git-clones staan buiten OneDrive.
+**GitHub:** plan, code, taken en reviews. Wijzigingen gaan via een branch en pull request met controle door een andere student. **OneDrive — DevOps Groep D 2.12:** bronnen, overleg, bewijs, verslag en presentatie. Git-clones staan buiten OneDrive. De praktische werkhandleiding en planning staan in deze OneDrive-map; begin daar bij START_HIER.md.
 
 Na elke werkronde noteren we wijzigingen, controles en de volgende stap. Bij hervatten lezen groepsleden en hun AI-hulpmiddelen die overdracht. Gebruikte AI-hulp en menselijke controle worden vermeld. De teamfiguren zijn met AI uitgewerkt met de oorspronkelijke ontwerpen als vaste referentie.
 
@@ -132,4 +132,4 @@ Na elke werkronde noteren we wijzigingen, controles en de volgende stap. Bij her
 
 De demo toont echte AWS-gegevens, automatische discovery en herkenbare veroudering. Een tweede student kan opnieuw uitrollen en een back-up herstellen. Alle drie kunnen de oplossing, hun bijdrage en de reviews uitleggen.
 
-Dit voorstel is het plan voor de eerste opdracht. Mahmut Gunal heeft zijn uitnodiging geaccepteerd en zijn schrijfrechten zijn bevestigd. Bernard Tesink is uitgenodigd; zijn acceptatie staat nog open. De Canvas-inlevering wordt afzonderlijk bevestigd.
+Dit voorstel is het plan voor de eerste opdracht. Alle drie de studenten hebben schrijfrechten. De eerste eigen branch/publicatie en gezamenlijke review worden bij de start van het bouwen gecontroleerd. De Canvas-inlevering wordt afzonderlijk bevestigd.
